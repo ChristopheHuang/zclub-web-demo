@@ -1,21 +1,21 @@
 {
-  "source_commit": "c4637d7281c7ae2e91212c5f18178a87f18ca823",
+  "source_commit": "7f7b8175f9d30068257e78cf1c10f070b3f9dc38",
   "build_files": {
-    "site-public-controls-polish.data.unityweb": {
-      "bytes": 29979152,
-      "sha256": "fd0632d1f3046e1705f120188ddd9489ee4bb07a26b2fcf9af084c9fc498ab0b"
+    "site-league-card.wasm.unityweb": {
+      "bytes": 7944156,
+      "sha256": "b40b95209ffb90e46afcc7285682945702a46e2ce015a8b6ea57984bb67bc856"
     },
-    "site-public-controls-polish.framework.js.unityweb": {
+    "site-league-card.data.unityweb": {
+      "bytes": 29930773,
+      "sha256": "d09e19d8475f04112aff1fb4cb0748ab2f5142f8137fc85ea12024fe66913767"
+    },
+    "site-league-card.loader.js": {
+      "bytes": 119084,
+      "sha256": "63a1cbd81cc7c8ccea9a13fc19c2678677cb55ce4921ff3cc3cb3dff2fd73a57"
+    },
+    "site-league-card.framework.js.unityweb": {
       "bytes": 68188,
       "sha256": "ac245b07cd436f45a1d1af3f1b29cc0c89da16851ed3da1a62dfe1457a057032"
-    },
-    "site-public-controls-polish.loader.js": {
-      "bytes": 119084,
-      "sha256": "fda6122d2f76f7279f311043e0a180c987939b6e2f0398bf66dbb2c0851e6cfa"
-    },
-    "site-public-controls-polish.wasm.unityweb": {
-      "bytes": 7948313,
-      "sha256": "1f1b5f70b6d7b41a9e2a4f134a8ed21aa00f7d1380681c816747072c2792f762"
     }
   }
 }
