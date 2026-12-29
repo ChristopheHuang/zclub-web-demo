@@ -1,21 +1,21 @@
 {
-  "source_commit": "eac653e4a9ff970c62d027fb37b82567ab2a488e",
+  "source_commit": "3085e03628723afcb829ce55163e294b4e96fc23",
   "build_files": {
-    "site-public-eac653e.data.unityweb": {
-      "bytes": 32547061,
-      "sha256": "e529acec4dc0f45a860615a5c57604c1e121573c2fdadcadb88c5200720a670f"
+    "site-public-compression-final.data.unityweb": {
+      "bytes": 29870270,
+      "sha256": "63884fab196dae2528b5d90a6161f79c4f2a7519b147392871353128ce4b34f7"
     },
-    "site-public-eac653e.framework.js.unityweb": {
-      "bytes": 77160,
-      "sha256": "f2f24c9a34eab8af4ac46916239db728c582210ceb4567b4621947d4582d1727"
+    "site-public-compression-final.framework.js.unityweb": {
+      "bytes": 67969,
+      "sha256": "e45abc63692f03342bc2125a616b3d1b7c9363cb9ff82413a3d732a7ed6d14f9"
     },
-    "site-public-eac653e.loader.js": {
-      "bytes": 49057,
-      "sha256": "60807f0f418677f9399677c2142ede612aa268b73e492809b0060e362360d7b4"
+    "site-public-compression-final.loader.js": {
+      "bytes": 119084,
+      "sha256": "4e6396a38290aecc6c1c974dc4b44362d50090aa90cc43c0d5e6efc0bdfc035b"
     },
-    "site-public-eac653e.wasm.unityweb": {
-      "bytes": 10945071,
-      "sha256": "b0998592722ea4bf422c10eb9849fffff17a286d77a84080e114d2981a638f4a"
+    "site-public-compression-final.wasm.unityweb": {
+      "bytes": 7935516,
+      "sha256": "6d591701b0fa5fef075d572a8bf88faeec46601ca73c8545fc4d9487a392033b"
     }
   }
 }
