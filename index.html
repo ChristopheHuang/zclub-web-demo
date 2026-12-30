@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#453b49"><meta name="apple-mobile-web-app-capable" content="yes"><title>Z Club · 电竞俱乐部</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#453b49"><meta name="apple-mobile-web-app-capable" content="yes"><title>Z Club 电竞俱乐部</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#453b49;color:#fff4e8;font-family:system-ui,-apple-system,sans-serif;overscroll-behavior:none}
 /* Keep the canvas inside the device's safe content area. A few iOS in-app
@@ -13,7 +13,7 @@ body{box-sizing:border-box;display:grid;grid-template-rows:minmax(0,1fr);grid-te
 @media (pointer:coarse) and (orientation:portrait) and (max-width:600px){#stage{width:100%;height:100%;aspect-ratio:auto}}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #loading{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:linear-gradient(150deg,#65556d,#423740);color:#fff4e8;text-align:center;padding:24px}
-#loading #bar{position:relative}#loading #bar::after{content:"";position:absolute;inset:0 auto 0 0;width:25%;background:rgba(255,255,255,.28);animation:load-scan 1.8s linear infinite;pointer-events:none}@keyframes load-scan{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}#loading h1{margin:0;font-size:30px;letter-spacing:1px}#bar{height:9px;width:210px;max-width:90%;border-radius:8px;background:#776477;overflow:hidden}#progress{height:100%;width:0%;background:#c9dc87;transition:width .15s ease-out}#status{font-size:13px;font-weight:600;max-width:260px}#version{font-size:11px;opacity:.65}button{background:#e8c66a;border:0;border-radius:10px;padding:10px 20px;color:#332b18;font-weight:600;cursor:pointer}
+#loading #bar{position:relative}#loading[data-stage="loader"] #progress,#loading[data-stage="core-unknown"] #progress{width:0!important}#loading[data-stage="failed"] #bar::after,#loading[data-stage="ready"] #bar::after{animation:none;display:none}#loading #retry{min-height:44px;min-width:118px}#loading #retry:disabled{opacity:.55}@media(prefers-reduced-motion:reduce){#loading #bar::after{animation:none}#progress{transition:none}}#loading #bar::after{content:"";position:absolute;inset:0 auto 0 0;width:25%;background:rgba(255,255,255,.28);animation:load-scan 1.8s linear infinite;pointer-events:none}@keyframes load-scan{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}#loading h1{margin:0;font-size:30px;letter-spacing:1px}#bar{height:9px;width:210px;max-width:90%;border-radius:8px;background:#776477;overflow:hidden}#progress{height:100%;width:0%;background:#c9dc87;transition:width .15s ease-out}#status{font-size:13px;font-weight:600;max-width:260px}#version{font-size:11px;opacity:.65}button{background:#e8c66a;border:0;border-radius:10px;padding:10px 20px;color:#332b18;font-weight:600;cursor:pointer}
 
 /* A non-modal, dismissible release notice; no game canvas input is intercepted outside the card. */
 #zclub-update-notice{position:absolute;z-index:5;top:10px;left:8px;right:8px;margin:auto;max-width:380px;box-sizing:border-box;padding:12px 13px 10px;border:2px solid #6f9e89;border-radius:16px;background:#f9fff9;color:#3d5d50;box-shadow:0 4px 0 #91b6a4,0 6px 15px #32534330;display:grid;grid-template-columns:30px minmax(0,1fr);gap:5px 9px;user-select:none;touch-action:manipulation}
@@ -27,7 +27,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #zclub-update-actions button:disabled{opacity:.52;cursor:default}
 #zclub-update-actions button:focus-visible{outline:2px solid #4d876b;outline-offset:2px}
 </style></head>
-<body><main id="stage"><canvas id="unity-canvas" width="720" height="1280" tabindex="0" aria-label="Z Club 电竞俱乐部"></canvas><div id="loading"><h1>Z Club</h1><div id="subtitle">电竞俱乐部 · 网页试玩</div><div id="bar"><div id="progress"></div></div><div id="status">正在加载俱乐部…</div><div id="version">WebGL · 72972312790bba21d5bd222e5d75533d9eae81e3</div></div><aside id="zclub-update-notice" role="status" aria-live="polite" hidden><span id="zclub-update-star" aria-hidden="true">↑</span><strong id="zclub-update-title"></strong><div id="zclub-update-text"></div><div id="zclub-update-actions"><button id="zclub-update-later" type="button"></button><button id="zclub-update-refresh" type="button"></button></div></aside></main>
+<body><main id="stage"><canvas id="unity-canvas" width="720" height="1280" tabindex="0" aria-label="Z Club 电竞俱乐部"></canvas><div id="loading" aria-busy="true" data-stage="loader"><h1>Z Club</h1><div id="subtitle">电竞俱乐部  网页试玩</div><div id="bar"><div id="progress"></div></div><div id="status" role="status" aria-live="polite">正在加载俱乐部…</div><div id="version">WebGL 27a376d165bc25b731292da9b39d671981be118e</div></div><aside id="zclub-update-notice" role="status" aria-live="polite" hidden><span id="zclub-update-star" aria-hidden="true">↑</span><strong id="zclub-update-title"></strong><div id="zclub-update-text"></div><div id="zclub-update-actions"><button id="zclub-update-later" type="button"></button><button id="zclub-update-refresh" type="button"></button></div></aside></main>
 <script>
 // Screen dimensions are CSS points. Reserve an explicit band only on tall
 // iPhones whose viewport is close to the physical screen (standalone/WebView).
@@ -44,24 +44,78 @@ const canvas=document.getElementById('unity-canvas'),loading=document.getElement
 const requestedLang=new URLSearchParams(location.search).get('lang');
 const en=!(window.ZClubToy)&& (requestedLang?requestedLang==='en':!/^zh/i.test(navigator.language||'zh'));
 const tr=(zh,english)=>en?english:zh;
-if(en){document.documentElement.lang='en';document.title='Z Club · Esports Club';canvas.setAttribute('aria-label','Z Club Esports Club');document.getElementById('subtitle').textContent='Esports Club · Playable Demo'}
-const loadStarted=performance.now();let lastChange=loadStarted,lastPercent=0,finished=false,failed=false,loaderReady=false;
-function retryButton(show){let b=document.getElementById('retry');if(!b&&show){b=document.createElement('button');b.id='retry';b.textContent=tr('重新加载','Reload');b.onclick=()=>location.reload();loading.appendChild(b)}if(b)b.style.display=show?'':'none'}
-function fail(message){failed=true;clearInterval(watchdog);loading.style.display='grid';statusText.textContent=tr('加载失败：','Loading failed: ')+message;retryButton(true)}
-function showProgress(){if(finished||failed)return;const now=performance.now(),seconds=Math.floor((now-loadStarted)/1000),quiet=Math.floor((now-lastChange)/1000);let label=lastPercent>=90?tr('正在初始化俱乐部','Initializing club'):lastPercent>0?tr('正在下载俱乐部资源','Downloading game assets'):loaderReady?tr('正在连接资源服务器','Connecting to server'):tr('正在准备游戏加载器','Preparing game loader');if(quiet>=12)label+=tr(' · 网络或设备较慢，请稍候',' · Slow network or device, please wait');statusText.textContent=label+' · '+lastPercent+'% · '+seconds+tr('秒','s');retryButton(quiet>=40)}
-const watchdog=setInterval(showProgress,1000);showProgress();
+if(en){document.documentElement.lang='en';document.title='Z Club Esports Club';canvas.setAttribute('aria-label','Z Club Esports Club');document.getElementById('subtitle').textContent='Esports Club: Playable Demo'}
+// Resource Timing reports completed requests, not partial download bytes. Unity's
+// own callback is its overall load estimate, not the percentage of bytes sent.
+// This diagnostic object stays in the page for local QA; nothing is uploaded.
+const loadStarted=performance.now(),coreURLs={data:'Build-27a376d165bc25b731292da9b39d671981be118e/site-variety-release-27a376d.data.unityweb',framework:'Build-27a376d165bc25b731292da9b39d671981be118e/site-variety-release-27a376d.framework.js.unityweb',wasm:'Build-27a376d165bc25b731292da9b39d671981be118e/site-variety-release-27a376d.wasm.unityweb'};
+const timing=window.ZClubLoadTiming={startedAt:loadStarted,stage:'loader',loaderReadyAt:null,coreResponseEnd:{},lastCoreResponseEnd:null,unityProgress:null,readyAt:null,failedAt:null};
+let lastChange=loadStarted,lastProgress=null,finished=false,failed=false,loaderReady=false,leaving=false,watchdog=null,lastStage='',lastText='';
+function retryButton(show){
+ let b=document.getElementById('retry');if(!b&&show){b=document.createElement('button');b.id='retry';b.textContent=tr('\u91cd\u65b0\u52a0\u8f7d','Reload');b.onclick=()=>{if(finished||leaving)return;leaving=true;b.disabled=true;location.reload()};loading.appendChild(b)}
+ if(b)b.hidden=!show;
+}
+function stage(name){if(lastStage!==name){lastStage=name;loading.dataset.stage=name;timing.stage=name;}}
+function status(message){if(lastText!==message){lastText=message;statusText.textContent=message;}}
+function fail(message){if(finished||failed||leaving)return;failed=true;timing.failedAt=performance.now();stage('failed');clearInterval(watchdog);loading.setAttribute('aria-busy','false');loading.style.display='grid';status(tr('\u52a0\u8f7d\u5931\u8d25\uff1a','Loading failed: ')+message);retryButton(true)}
+function observeCore(){
+ if(!loaderReady||typeof performance.getEntriesByName!=='function')return;
+ for(const [kind,relative] of Object.entries(coreURLs)){
+  if(timing.coreResponseEnd[kind]!==undefined)continue;
+  try{const absolute=new URL(relative,location.href).href,entries=performance.getEntriesByName(absolute,'resource');
+   // Reject known HTTP errors; a timing observation is not proof of success.
+   // Missing/evicted timing entries are not proof of failure either.
+   const entry=entries.find(x=>Number.isFinite(x.responseEnd)&&x.responseEnd>0&&!(x.responseStatus>=400));
+   if(entry){timing.coreResponseEnd[kind]=entry.responseEnd;lastChange=performance.now();}
+  }catch(_){/* Resource Timing is best-effort; genuine Unity ready remains authoritative. */}
+ }
+ if(Object.keys(timing.coreResponseEnd).length===3)timing.lastCoreResponseEnd=Math.max(...Object.values(timing.coreResponseEnd));
+}
+function showProgress(){
+ if(finished||failed||leaving)return;
+ observeCore();const now=performance.now(),seconds=Math.floor((now-loadStarted)/1000),quiet=Math.floor((now-lastChange)/1000),coreDone=Object.keys(timing.coreResponseEnd).length;
+ const offline=navigator.onLine===false;let label;
+ if(!loaderReady){stage('loader');label=tr('\u6b63\u5728\u83b7\u53d6\u6e38\u620f\u52a0\u8f7d\u5668','Loading game loader');}
+ else if(coreDone===3){stage('initializing');label=tr('\u5df2\u8bb0\u5f55\u4e09\u4e2a\u6838\u5fc3\u6587\u4ef6\u8bf7\u6c42\u5b8c\u6210\uff0c\u6e38\u620f\u6b63\u5728\u51c6\u5907','Core requests finished; preparing game');}
+ else if(lastProgress===null){stage('core-unknown');label=tr('\u6b63\u5728\u83b7\u53d6\u8d44\u6e90','Getting game resources');}
+ else {stage('core-progress');label=tr('\u6b63\u5728\u52a0\u8f7d\u6e38\u620f','Loading game');}
+ if(lastProgress!==null){label+=' \u00b7 '+tr('Unity \u52a0\u8f7d\u8fdb\u5ea6 ','Unity progress ')+Math.floor(lastProgress*100)+'%';}
+ if(offline)label+=' \u00b7 '+tr('\u5f53\u524d\u79bb\u7ebf\uff0c\u8fde\u63a5\u540e\u53ef\u624b\u52a8\u91cd\u8bd5','Offline; retry after reconnecting');
+ else if(quiet>=12)label+=' \u00b7 '+tr('\u6b63\u5728\u7b49\u5f85\u8fdb\u5c55\uff0c\u7f51\u7edc\u6216\u8bbe\u5907\u53ef\u80fd\u8f83\u6162','Waiting for progress; network or device may be slow');
+ status(label+' \u00b7 '+seconds+tr('\u79d2','s'));retryButton(offline||quiet>=40);
+}
+watchdog=setInterval(showProgress,1000);showProgress();window.addEventListener('offline',showProgress);window.addEventListener('online',showProgress);
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-const script=document.createElement('script');script.src='Build-72972312790bba21d5bd222e5d75533d9eae81e3/site-compact-audio-cull.loader.js';script.onerror=()=>fail(tr('无法读取游戏文件','Game files could not be loaded'));script.onload=()=>{loaderReady=true;lastChange=performance.now();showProgress();
-const mobile=matchMedia('(pointer:coarse)').matches,performanceMode=new URLSearchParams(location.search).get('quality')==='performance';
-const bounds=canvas.getBoundingClientRect(),pixelBudget=mobile?2600000:3000000;
-const ratioCap=performanceMode?1.5:mobile?2.5:2;
-const ratio=Math.min(window.devicePixelRatio||1,ratioCap,Math.sqrt(pixelBudget/Math.max(1,bounds.width*bounds.height)));
-createUnityInstance(canvas,{dataUrl:'Build-72972312790bba21d5bd222e5d75533d9eae81e3/site-compact-audio-cull.data.unityweb',frameworkUrl:'Build-72972312790bba21d5bd222e5d75533d9eae81e3/site-compact-audio-cull.framework.js.unityweb',codeUrl:'Build-72972312790bba21d5bd222e5d75533d9eae81e3/site-compact-audio-cull.wasm.unityweb',streamingAssetsUrl:'StreamingAssets-72972312790bba21d5bd222e5d75533d9eae81e3',companyName:'ChristopheHuang',productName:'Z Club',productVersion:'72972312790bba21d5bd222e5d75533d9eae81e3',devicePixelRatio:ratio},p=>{const next=Math.max(lastPercent,Math.min(100,Math.round(p*100)));if(next>lastPercent){lastPercent=next;lastChange=performance.now();progress.style.width=next+'%'}showProgress()}).then(instance=>{finished=true;clearInterval(watchdog);window.zclubUnityInstance=instance;loading.style.display='none';if(window.ZClubWebUpdateNotice)window.ZClubWebUpdateNotice.start()}).catch(error=>fail(String(error)))};document.body.appendChild(script);
+const script=document.createElement('script');script.src='Build-27a376d165bc25b731292da9b39d671981be118e/site-variety-release-27a376d.loader.js';
+script.onerror=()=>fail(tr('\u65e0\u6cd5\u83b7\u53d6\u6e38\u620f\u52a0\u8f7d\u5668','Game loader could not be retrieved'));
+script.onload=()=>{
+ if(finished||failed||loaderReady||leaving)return;loaderReady=true;lastChange=performance.now();timing.loaderReadyAt=lastChange;showProgress();
+ try{
+  const mobile=matchMedia('(pointer:coarse)').matches,performanceMode=new URLSearchParams(location.search).get('quality')==='performance';
+  const bounds=canvas.getBoundingClientRect(),pixelBudget=mobile?2600000:3000000,ratioCap=performanceMode?1.5:mobile?2.5:2;
+  const ratio=Math.min(window.devicePixelRatio||1,ratioCap,Math.sqrt(pixelBudget/Math.max(1,bounds.width*bounds.height)));
+  if(typeof createUnityInstance!=='function')throw new Error('Unity loader entry point missing');
+  const promise=createUnityInstance(canvas,{dataUrl:coreURLs.data,frameworkUrl:coreURLs.framework,codeUrl:coreURLs.wasm,streamingAssetsUrl:'StreamingAssets',companyName:'ChristopheHuang',productName:'Z Club',productVersion:'27a376d165bc25b731292da9b39d671981be118e',devicePixelRatio:ratio,showBanner:(message,type)=>{if(type==='error'){console.error(message);fail(tr('\u6e38\u620f\u8d44\u6e90\u6216\u521d\u59cb\u5316\u51fa\u9519\uff0c\u8bf7\u91cd\u65b0\u52a0\u8f7d','Game resource or startup error; reload to retry'))}else console.warn(message)}},p=>{
+   if(finished||failed||leaving||!Number.isFinite(p))return;
+   const next=Math.max(lastProgress===null?0:lastProgress,Math.min(1,Math.max(0,p)));
+   if(lastProgress===null||next>lastProgress){lastProgress=next;timing.unityProgress=next;lastChange=performance.now();progress.style.width=Math.floor(next*100)+'%';}
+   showProgress();
+  });
+  if(!promise||typeof promise.then!=='function')throw new Error('Unity loader did not return a promise');
+  Promise.resolve(promise).then(instance=>{
+   if(finished||failed||leaving)return;
+   if(!instance)throw new Error('Unity startup did not return an instance');
+   observeCore();finished=true;timing.readyAt=performance.now();stage('ready');clearInterval(watchdog);loading.setAttribute('aria-busy','false');retryButton(false);
+   try{window.zclubUnityInstance=instance;loading.style.display='none';}finally{loading.style.display='none';if(window.ZClubWebUpdateNotice)window.ZClubWebUpdateNotice.start();}
+  }).catch(error=>fail(tr('\u6e38\u620f\u542f\u52a8\u672a\u5b8c\u6210\uff0c\u8bf7\u91cd\u65b0\u52a0\u8f7d','Game startup did not complete; reload to retry')));
+ }catch(error){fail(tr('\u52a0\u8f7d\u5668\u65e0\u6cd5\u542f\u52a8\u6e38\u620f\uff0c\u8bf7\u91cd\u65b0\u52a0\u8f7d','Game loader could not start; reload to retry'));}
+};
+try{document.body.appendChild(script)}catch(error){fail(tr('\u65e0\u6cd5\u63d2\u5165\u52a0\u8f7d\u5668','Game loader could not be inserted'));}
 </script>
 <script id="zclub-web-update-script">
 (function(){
  'use strict';
- const rev='72972312790bba21d5bd222e5d75533d9eae81e3'.toLowerCase(),valid=x=>typeof x==='string'&&/^[0-9a-f]{7,40}$/i.test(x);
+ const rev='27a376d165bc25b731292da9b39d671981be118e'.toLowerCase(),valid=x=>typeof x==='string'&&/^[0-9a-f]{7,40}$/i.test(x);
  const guarded=()=>!!(window.ZClubToyConfig||window.ZClubToy);
  if(!valid(rev)||guarded()||typeof fetch!=='function'||typeof AbortController!=='function')return;
  const card=document.getElementById('zclub-update-notice'),title=document.getElementById('zclub-update-title'),body=document.getElementById('zclub-update-text');
