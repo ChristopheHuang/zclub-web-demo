@@ -27,7 +27,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #zclub-update-actions button:disabled{opacity:.52;cursor:default}
 #zclub-update-actions button:focus-visible{outline:2px solid #4d876b;outline-offset:2px}
 </style></head>
-<body><main id="stage"><canvas id="unity-canvas" width="720" height="1280" tabindex="0" aria-label="Z Club 电竞俱乐部"></canvas><div id="loading" aria-busy="true" data-stage="loader"><h1>Z Club</h1><div id="subtitle">电竞俱乐部  网页试玩</div><div id="bar"><div id="progress"></div></div><div id="status" role="status" aria-live="polite">正在加载俱乐部…</div><div id="version">WebGL 6b50b62696bb9e70c0c6907c29c4786cd67ef804</div></div><aside id="zclub-update-notice" role="status" aria-live="polite" hidden><span id="zclub-update-star" aria-hidden="true">↑</span><strong id="zclub-update-title"></strong><div id="zclub-update-text"></div><div id="zclub-update-actions"><button id="zclub-update-later" type="button"></button><button id="zclub-update-refresh" type="button"></button></div></aside></main>
+<body><main id="stage"><canvas id="unity-canvas" width="720" height="1280" tabindex="0" aria-label="Z Club 电竞俱乐部"></canvas><div id="loading" aria-busy="true" data-stage="loader"><h1>Z Club</h1><div id="subtitle">电竞俱乐部  网页试玩</div><div id="bar"><div id="progress"></div></div><div id="status" role="status" aria-live="polite">正在加载俱乐部…</div><div id="version">WebGL c34688691089a9db659862c1319ea5246e55fc45</div></div><aside id="zclub-update-notice" role="status" aria-live="polite" hidden><span id="zclub-update-star" aria-hidden="true">↑</span><strong id="zclub-update-title"></strong><div id="zclub-update-text"></div><div id="zclub-update-actions"><button id="zclub-update-later" type="button"></button><button id="zclub-update-refresh" type="button"></button></div></aside></main>
 <script>
 // Screen dimensions are CSS points. Reserve an explicit band only on tall
 // iPhones whose viewport is close to the physical screen (standalone/WebView).
@@ -48,7 +48,7 @@ if(en){document.documentElement.lang='en';document.title='Z Club Esports Club';c
 // Resource Timing reports completed requests, not partial download bytes. Unity's
 // own callback is its overall load estimate, not the percentage of bytes sent.
 // This diagnostic object stays in the page for local QA; nothing is uploaded.
-const loadStarted=performance.now(),coreURLs={data:'Build-6b50b62696bb9e70c0c6907c29c4786cd67ef804/site-variety-compact-candidate.data.unityweb',framework:'Build-6b50b62696bb9e70c0c6907c29c4786cd67ef804/site-variety-compact-candidate.framework.js.unityweb',wasm:'Build-6b50b62696bb9e70c0c6907c29c4786cd67ef804/site-variety-compact-candidate.wasm.unityweb'};
+const loadStarted=performance.now(),coreURLs={data:'Build-c34688691089a9db659862c1319ea5246e55fc45/site-mobile-readability.data.unityweb',framework:'Build-c34688691089a9db659862c1319ea5246e55fc45/site-mobile-readability.framework.js.unityweb',wasm:'Build-c34688691089a9db659862c1319ea5246e55fc45/site-mobile-readability.wasm.unityweb'};
 const timing=window.ZClubLoadTiming={startedAt:loadStarted,stage:'loader',loaderReadyAt:null,coreResponseEnd:{},lastCoreResponseEnd:null,unityProgress:null,readyAt:null,failedAt:null};
 let lastChange=loadStarted,lastProgress=null,finished=false,failed=false,loaderReady=false,leaving=false,watchdog=null,lastStage='',lastText='';
 function retryButton(show){
@@ -86,7 +86,7 @@ function showProgress(){
 }
 watchdog=setInterval(showProgress,1000);showProgress();window.addEventListener('offline',showProgress);window.addEventListener('online',showProgress);
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-const script=document.createElement('script');script.src='Build-6b50b62696bb9e70c0c6907c29c4786cd67ef804/site-variety-compact-candidate.loader.js';
+const script=document.createElement('script');script.src='Build-c34688691089a9db659862c1319ea5246e55fc45/site-mobile-readability.loader.js';
 script.onerror=()=>fail(tr('\u65e0\u6cd5\u83b7\u53d6\u6e38\u620f\u52a0\u8f7d\u5668','Game loader could not be retrieved'));
 script.onload=()=>{
  if(finished||failed||loaderReady||leaving)return;loaderReady=true;lastChange=performance.now();timing.loaderReadyAt=lastChange;showProgress();
@@ -95,7 +95,7 @@ script.onload=()=>{
   const bounds=canvas.getBoundingClientRect(),pixelBudget=mobile?2600000:3000000,ratioCap=performanceMode?1.5:mobile?2.5:2;
   const ratio=Math.min(window.devicePixelRatio||1,ratioCap,Math.sqrt(pixelBudget/Math.max(1,bounds.width*bounds.height)));
   if(typeof createUnityInstance!=='function')throw new Error('Unity loader entry point missing');
-  const promise=createUnityInstance(canvas,{dataUrl:coreURLs.data,frameworkUrl:coreURLs.framework,codeUrl:coreURLs.wasm,streamingAssetsUrl:'StreamingAssets',companyName:'ChristopheHuang',productName:'Z Club',productVersion:'6b50b62696bb9e70c0c6907c29c4786cd67ef804',devicePixelRatio:ratio,showBanner:(message,type)=>{if(type==='error'){console.error(message);fail(tr('\u6e38\u620f\u8d44\u6e90\u6216\u521d\u59cb\u5316\u51fa\u9519\uff0c\u8bf7\u91cd\u65b0\u52a0\u8f7d','Game resource or startup error; reload to retry'))}else console.warn(message)}},p=>{
+  const promise=createUnityInstance(canvas,{dataUrl:coreURLs.data,frameworkUrl:coreURLs.framework,codeUrl:coreURLs.wasm,streamingAssetsUrl:'StreamingAssets',companyName:'ChristopheHuang',productName:'Z Club',productVersion:'c34688691089a9db659862c1319ea5246e55fc45',devicePixelRatio:ratio,showBanner:(message,type)=>{if(type==='error'){console.error(message);fail(tr('\u6e38\u620f\u8d44\u6e90\u6216\u521d\u59cb\u5316\u51fa\u9519\uff0c\u8bf7\u91cd\u65b0\u52a0\u8f7d','Game resource or startup error; reload to retry'))}else console.warn(message)}},p=>{
    if(finished||failed||leaving||!Number.isFinite(p))return;
    const next=Math.max(lastProgress===null?0:lastProgress,Math.min(1,Math.max(0,p)));
    if(lastProgress===null||next>lastProgress){lastProgress=next;timing.unityProgress=next;lastChange=performance.now();progress.style.width=Math.floor(next*100)+'%';}
@@ -115,7 +115,7 @@ try{document.body.appendChild(script)}catch(error){fail(tr('\u65e0\u6cd5\u63d2\u
 <script id="zclub-web-update-script">
 (function(){
  'use strict';
- const rev='6b50b62696bb9e70c0c6907c29c4786cd67ef804'.toLowerCase(),valid=x=>typeof x==='string'&&/^[0-9a-f]{7,40}$/i.test(x);
+ const rev='c34688691089a9db659862c1319ea5246e55fc45'.toLowerCase(),valid=x=>typeof x==='string'&&/^[0-9a-f]{7,40}$/i.test(x);
  const guarded=()=>!!(window.ZClubToyConfig||window.ZClubToy);
  if(!valid(rev)||guarded()||typeof fetch!=='function'||typeof AbortController!=='function')return;
  const card=document.getElementById('zclub-update-notice'),title=document.getElementById('zclub-update-title'),body=document.getElementById('zclub-update-text');
