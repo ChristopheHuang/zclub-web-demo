@@ -1,21 +1,21 @@
 {
-  "source_commit": "c34688691089a9db659862c1319ea5246e55fc45",
+  "source_commit": "de11b9b836a456c035f933a3f4f8b1762bcb2f50",
   "build_files": {
-    "site-mobile-readability.loader.js": {
+    "site-landscape-story-fontfixed-retry-local.loader.js": {
       "bytes": 119084,
-      "sha256": "0f62c65413967b915ee671448571c68d62af63ccb7792276a2383400a532e19e"
+      "sha256": "19f0a228cf2eeabd1b7b91495477e9b738db62b328e8788265d0b3851c86f70f"
     },
-    "site-mobile-readability.data.unityweb": {
-      "bytes": 35931595,
-      "sha256": "9c30db9e3e406a63bb38870080c049f7e870582476397108fb9027dc830dd84e"
+    "site-landscape-story-fontfixed-retry-local.data.unityweb": {
+      "bytes": 36058792,
+      "sha256": "71863a4270c2b2dba604359072524aa9f3c8c67a163af0ad215443ce1d7ce1c8"
     },
-    "site-mobile-readability.framework.js.unityweb": {
+    "site-landscape-story-fontfixed-retry-local.framework.js.unityweb": {
       "bytes": 68188,
       "sha256": "ac245b07cd436f45a1d1af3f1b29cc0c89da16851ed3da1a62dfe1457a057032"
     },
-    "site-mobile-readability.wasm.unityweb": {
-      "bytes": 7980173,
-      "sha256": "f6caccc4984fc4cb568403423371567fed4f7b41a08c8b31a63710e811bdb83b"
+    "site-landscape-story-fontfixed-retry-local.wasm.unityweb": {
+      "bytes": 8046573,
+      "sha256": "ddfe03d76a465cd3f2ffeba0f4e8a36c23414d8e5a096f8a681596d8ea6218af"
     }
   }
 }
